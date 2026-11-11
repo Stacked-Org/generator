@@ -1,3 +1,13 @@
+## 2.1.0-beta.1 (2026-11-11)
+
+### Features
+
+* Adds the `stackedIntrospectionGenerator` builder. It writes `lib/stacked.introspection.dart`, which lists every ViewModel's state and actions, including setters for `@FormView` text, dropdown and date fields, and a comment for each ViewModel it had to skip. It never fails a build.
+
+### Bug Fixes
+
+* A project without `stacked.json` no longer logs a missing-file error.
+
 ## [2.0.4](https://github.com/Stacked-Org/generator/compare/v2.0.3...v2.0.4) (2026-06-18)
 
 

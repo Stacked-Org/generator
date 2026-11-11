@@ -43,9 +43,8 @@ class ConfigHelper {
   String get registerMocksFunction => _customConfig.registerMocksFunction;
 
   /// Relative import path related to services of test helpers and mock services.
-  String get serviceTestHelpersImport => getFilePathToHelpersAndMocks(
-        _customConfig.testServicesPath,
-      );
+  String get serviceTestHelpersImport =>
+      getFilePathToHelpersAndMocks(_customConfig.testServicesPath);
 
   /// Relative bottom sheet path for import statements.
   String get bottomSheetsPath => _customConfig.bottomSheetsPath;
@@ -86,17 +85,15 @@ class ConfigHelper {
   String get viewPath => _customConfig.viewsPath;
 
   /// Relative import path related to viewmodels of test helpers and mock services.
-  String get viewTestHelpersImport => getFilePathToHelpersAndMocks(
-        _customConfig.testViewsPath,
-      );
+  String get viewTestHelpersImport =>
+      getFilePathToHelpersAndMocks(_customConfig.testViewsPath);
 
   /// Relative path where widgets will be genereated.
   String get widgetPath => _customConfig.widgetsPath;
 
   /// Relative import path related to widget models of test helpers and mock services.
-  String get widgetTestHelpersImport => getFilePathToHelpersAndMocks(
-        _customConfig.testWidgetsPath,
-      );
+  String get widgetTestHelpersImport =>
+      getFilePathToHelpersAndMocks(_customConfig.testWidgetsPath);
 
   /// Returns boolean value to determine view builder style.
   ///
@@ -122,6 +119,12 @@ class ConfigHelper {
         configFilePath: configFilePath,
         projectPath: projectPath,
       );
+
+      // A project without stacked.json is normal: the defaults apply.
+      if (configFilePath == null &&
+          !await fileHelper.fileExists(filePath: configPath)) {
+        return;
+      }
 
       await loadConfig(configPath);
     } on ConfigFileNotFoundException catch (e) {
@@ -167,9 +170,7 @@ class ConfigHelper {
   @visibleForTesting
   Future<void> loadConfig(String configFilePath) async {
     try {
-      final data = await fileHelper.readFileAsString(
-        filePath: configFilePath,
-      );
+      final data = await fileHelper.readFileAsString(filePath: configFilePath);
       _customConfig = StackedConfig.fromJson(jsonDecode(data));
       _hasCustomConfig = true;
       _sanitizeCustomConfig();
@@ -228,8 +229,10 @@ class ConfigHelper {
       stackedAppFilePath: sanitizePath(_customConfig.stackedAppFilePath),
       servicesPath: sanitizePath(_customConfig.servicesPath),
       viewsPath: sanitizePath(_customConfig.viewsPath),
-      testHelpersFilePath:
-          sanitizePath(_customConfig.testHelpersFilePath, 'test/'),
+      testHelpersFilePath: sanitizePath(
+        _customConfig.testHelpersFilePath,
+        'test/',
+      ),
       testServicesPath: sanitizePath(_customConfig.testServicesPath, 'test/'),
       testViewsPath: sanitizePath(_customConfig.testViewsPath, 'test/'),
     );
@@ -245,8 +248,9 @@ class ConfigHelper {
   @visibleForTesting
   String getFilePathToHelpersAndMocks(String path) {
     String fileToImport = testHelpersFilePath;
-    final pathSegments =
-        path.split('/').where((element) => !element.contains('.'));
+    final pathSegments = path
+        .split('/')
+        .where((element) => !element.contains('.'));
 
     for (var i = 0; i < pathSegments.length; i++) {
       fileToImport = '../$fileToImport';

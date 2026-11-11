@@ -9,6 +9,7 @@ import 'package:stacked_generator/src/models/generator_config.dart';
 
 import 'src/generators/bottomsheets/resolve/stacked_bottomsheet_generator.dart';
 import 'src/generators/dialogs/resolve/stacked_dialog_generator.dart';
+import 'src/generators/introspection/stacked_introspection_builder.dart';
 
 Builder stackedRouterGenerator(BuilderOptions options) {
   final generatorConfig = GeneratorConfig.fromJson(options.config);
@@ -54,3 +55,6 @@ Builder stackedBottomsheetGenerator(BuilderOptions options) {
     generatedExtension: '.bottomsheets.dart',
   );
 }
+
+Builder stackedIntrospectionGenerator(BuilderOptions options) =>
+    StackedIntrospectionBuilder();

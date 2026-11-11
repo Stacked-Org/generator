@@ -79,3 +79,12 @@ builders:
     build_extensions: { ".dart": [".bottomsheets.dart"] }
     auto_apply: dependents
     build_to: source
+
+  # Generate introspection for agents and journey tests
+  stackedIntrospectionGenerator:
+    import: "package:stacked_generator/builder.dart"
+    builder_factories: ["stackedIntrospectionGenerator"]
+    build_extensions: { "$lib$": ["stacked.introspection.dart"] }
+    auto_apply: dependents
+    build_to: source
+    required_inputs: [".router.dart", ".locator.dart", ".form.dart", ".logger.dart", ".dialogs.dart", ".bottomsheets.dart"]
