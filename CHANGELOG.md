@@ -1,3 +1,10 @@
+## [2.0.5](https://github.com/Stacked-Org/generator/compare/v2.0.4...v2.0.5) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency build to v5 ([#84](https://github.com/Stacked-Org/generator/issues/84)) ([1d8e2f8](https://github.com/Stacked-Org/generator/commit/1d8e2f828fd1c0d1f7fb2c91961ad93c12d5b9ab))
+
 ## [2.0.4](https://github.com/Stacked-Org/generator/compare/v2.0.3...v2.0.4) (2026-06-18)
 
 
